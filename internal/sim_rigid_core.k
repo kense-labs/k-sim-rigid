@@ -1,4 +1,4 @@
-namespace core;
+namespace sim_rigid_core;
 
 import std;
 

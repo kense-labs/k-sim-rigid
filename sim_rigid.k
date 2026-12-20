@@ -1,7 +1,7 @@
 namespace sim_rigid;
 
 import std;
-import .internal.core;
+import .internal.sim_rigid_core;
 
 struct RigidBody {
     pos:   i64 = 0,
@@ -35,7 +35,7 @@ fn apply_force(req: RigidBody&) -> RigidNext {
     if req.mass == 0 || req.dt_ms == 0 {
         return RigidNext { ok: true, rc: 0, pos: req.pos, vel: req.vel };
     }
-    let nv = core::integrate_vel(req.vel, req.force, req.mass, req.dt_ms);
+    let nv = sim_rigid_core::integrate_vel(req.vel, req.force, req.mass, req.dt_ms);
     let np = req.pos + (nv * req.dt_ms) / 1000;
     return RigidNext { ok: true, rc: 0, pos: np, vel: nv };
 }
