@@ -18,14 +18,14 @@ struct RigidNext {
     vel: i64  = 0,
 }
 
-fn rigid_diagnostic(rc: i64) -> const u8[:] {
+inline fn rigid_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "negative_body_mass"; }
     if rc == 2 { return "negative_time_step"; }
     return "unknown_error";
 }
 
-fn apply_force(req: RigidBody&) -> RigidNext {
+inline fn apply_force(req: RigidBody&) -> RigidNext {
     if req.mass < 0 {
         return RigidNext { ok: false, rc: 1, .. };
     }
